@@ -1335,13 +1335,23 @@
             }
 
             // Abrir WhatsApp con mensaje emotivo
+                        // Abrir WhatsApp con mensaje emotivo
             function shareOnWhatsApp(targetUrl, paraVal) {
+                if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+                    window.goatcounter.count({
+                        path: 'clic-whatsapp',
+                        title: 'Clic en compartir por WhatsApp',
+                        event: true
+                    });
+                }
+
                 const greeting = paraVal && paraVal.trim()
                     ? `¡Hola ${paraVal.trim()}! 🎄✨`
                     : `¡Hola! 🎄✨`;
                 const text = `${greeting} Preparé esta postal navideña interactiva especialmente para ti. Toca el enlace, enciende las luces y abre tu regalo:\n\n${targetUrl}`;
                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
             }
+
 
             // Estela mágica de chispas al deslizar el dedo o ratón en cualquier escena
             let lastTrailTime = 0;
@@ -1779,5 +1789,7 @@
             });
         });
     </script>
+    <script data-goatcounter="https://navidad-2026.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
